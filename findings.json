@@ -1,0 +1,27 @@
+[
+  {
+    "title": "[CVE-2024-4340] Bump sqlparse to >= 0.5.0 - DoS via uncontrolled recursion",
+    "labels": ["dependencies", "security", "policy:auto-approved", "devin-auto"],
+    "body": "Filed by: daily dependency scan\nSeverity: High (CVSS 7.5)\nPackage: sqlparse (PyPI)\nDetected: < 0.5.0\nPatched: 0.5.0\nAdvisory: CVE-2024-4340 / GHSA-2m57-hf25-phgg / CWE-674\n\nSummary: Passing a heavily nested statement to sqlparse.parse() can raise a RecursionError and crash the process, creating a denial-of-service condition. sqlparse is on Superset's SQL parsing path, so user-supplied SQL can reach it.\n\nRemediation: Upgrade sqlparse to >= 0.5.0 and run the relevant tests and linters."
+  },
+  {
+    "title": "[SonarQube:S5144] Validate external URL fetch targets before requests",
+    "labels": ["security", "static-analysis", "policy:auto-approved", "devin-auto"],
+    "body": "Filed by: nightly SonarQube scan\nScanner: SonarQube\nRule: python:S5144 / CWE-918 server-side request forgery\nSeverity: High\nFile: superset/utils/core.py\n\nEvidence: A URL helper accepts user-controlled URLs before outbound requests. The scanner flagged that localhost, link-local, or private network targets may not be rejected consistently before the request is made.\n\nRemediation: Strengthen URL validation before outbound fetches: only allow http and https schemes, reject localhost/private/link-local IP ranges after hostname resolution, preserve existing allowed-host behavior, and add a regression test for an internal URL."
+  },
+  {
+    "title": "[Fortify:CWE-22] Validate import archive member paths",
+    "labels": ["security", "static-analysis", "policy:auto-approved", "devin-auto"],
+    "body": "Filed by: nightly Fortify scan\nScanner: Fortify\nRule: Path Manipulation / CWE-22\nSeverity: High\nFile: superset/commands/importers/v1/utils.py\n\nEvidence: Archive import code reads config entries from ZIP member paths and normalizes them before loading YAML. The scanner flagged that crafted absolute paths or parent-directory entries could be accepted as import keys if the normalized path is not checked.\n\nRemediation: Validate each ZIP member path before reading it, reject absolute paths and parent-directory escapes, and add a regression test with a malicious archive member."
+  },
+  {
+    "title": "[CVE-2024-XXXX] Investigate vulnerable transitive dependency",
+    "labels": ["dependencies", "security", "needs-human-review"],
+    "body": "Filed by: daily dependency scan\nSeverity: Medium\nPackage: transitive dependency unknown\nDetected: vulnerable version in dependency tree\n\nAdvisory: CVE-2024-XXXX\nSummary: The scanner reported a vulnerable transitive dependency, but the package owner and direct dependency path are ambiguous.\n\nWhy not auto-remediated: The finding does not identify a clear package pin and patched version.\n\nNext step: Human review should confirm the dependency path before adding devin-auto."
+  },
+  {
+    "title": "[Veracode:CWE-79] Review possible stored XSS in chart metadata",
+    "labels": ["security", "static-analysis", "needs-human-review"],
+    "body": "Filed by: nightly Veracode scan\nScanner: Veracode\nRule: CWE-79 improper neutralization of input during web page generation\nSeverity: Medium\n\nEvidence: The scanner flagged a possible stored XSS path involving chart metadata, but the report does not include a stable file path or sink location after source mapping.\n\nWhy not auto-remediated: The finding is missing the concrete file/path evidence required for an autonomous first pass.\n\nNext step: Human review should confirm the source-to-sink path before adding devin-auto."
+  }
+]

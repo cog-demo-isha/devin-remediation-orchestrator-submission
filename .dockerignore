@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+.env
+.env.*
+!.env.example
+data
+*.db
+*.log
+.DS_Store
+DEMO_SCRIPT.md
